@@ -12,7 +12,7 @@ A small API testing project built on Java's built-in `java.net.http.HttpClient` 
 
 **Is the built-in client faster to start than REST Assured?** Yes, by about 0.6 seconds, and here is [the measurement with all its numbers](start-times/README.md).
 
-Tag [`v1.0.0`](https://github.com/topchiyski/java-httpclient/tree/v1.0.0) is the version that was current when the article was published. `HardDeadlineTest` was added later.
+Tag [`v1.0.0`](https://github.com/topchiyski/java-httpclient/tree/v1.0.0) is the version that was current when the article was published. The article was updated since; `main` is the version it describes now.
 
 ## Start here
 

@@ -2,7 +2,7 @@
 
 **Short answer: with Java's built-in client the first checked answer comes about 0.6 seconds sooner than with REST Assured. But most of the wait for one test is the build tool, not the HTTP library.**
 
-I wrote in my [LinkedIn article](https://www.linkedin.com/pulse/15-second-wait-before-test-1-even-starts-stoyan-topchiyski-qa1pf) that heavy HTTP libraries make you wait. A reader asked for data. So I measured it.
+The first version of my [LinkedIn article](https://www.linkedin.com/pulse/15-second-wait-before-test-1-even-starts-stoyan-topchiyski-qa1pf) said that heavy HTTP libraries make you wait. A reader asked for data. So I measured it, and then I corrected the article.
 
 ![Time from starting Java to the first checked answer, on Linux: built-in client with Jackson 475 ms, REST Assured 6 1,063 ms, REST Assured 7 1,136 ms](../docs/assets/start-times.png)
 
