@@ -35,8 +35,8 @@ public class BaseApiTest {
     protected static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(10);
     /**
      * Hard deadline in milliseconds for a whole test, for use with {@code @Test(timeOut = TEST_TIMEOUT_MS)}.
-     * Up to Java 25, {@link #REQUEST_TIMEOUT} only covers the status line and headers; a server that stalls
-     * while sending the body can otherwise hang the test forever. From Java 26 on it also covers the body.
+     * On Java 25, {@link #REQUEST_TIMEOUT} only covers the status line and headers; a server that stalls
+     * while sending the body can otherwise hang the test forever.
      */
     protected static final long TEST_TIMEOUT_MS = 15_000L;
 

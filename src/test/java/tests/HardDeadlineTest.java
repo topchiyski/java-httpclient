@@ -14,7 +14,7 @@ public class HardDeadlineTest extends BaseApiTest {
 
     /**
      * Fails the test if the whole exchange, body included, takes longer than {@link #TEST_TIMEOUT_MS}.
-     * Up to Java 25, the request timeout alone would stop guarding the test once the status line and headers arrive.
+     * On Java 25, the request timeout alone would stop guarding the test once the status line and headers arrive.
      *
      * @throws Exception if sending the HTTP request fails
      */
