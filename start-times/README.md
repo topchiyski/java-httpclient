@@ -66,4 +66,4 @@ You need JDK 25. In the folder `start-times`:
 java MeasureStartTimes.java
 ```
 
-On Windows, use `..\mvnw.cmd` instead of `../mvnw`. It takes about 2 minutes. Found a mistake in the method? Please [open an issue](https://github.com/topchiyski/java-httpclient/issues).
+On Windows, use `..\mvnw.cmd` instead of `../mvnw`. It takes about 3 minutes. Found a mistake in the method? Please [open an issue](https://github.com/topchiyski/java-httpclient/issues).
