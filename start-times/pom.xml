@@ -15,6 +15,10 @@
         <module>okhttp</module>
         <module>rest-assured-6</module>
         <module>rest-assured-7</module>
+        <!-- The same, with a check of one JSON value, as most tests do. -->
+        <module>built-in-client-json</module>
+        <module>rest-assured-6-json</module>
+        <module>rest-assured-7-json</module>
     </modules>
 
     <properties>

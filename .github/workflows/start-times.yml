@@ -39,4 +39,4 @@ jobs:
         run: |
           java MeasureStartTimes.java
           cat target/result.md >> "$GITHUB_STEP_SUMMARY"
-          for tool in okhttp rest-assured-6 rest-assured-7; do echo "$tool"; ls -l "$tool/target/libraries"; done
+          for tool in okhttp rest-assured-6 rest-assured-7 built-in-client-json rest-assured-6-json rest-assured-7-json; do echo "$tool"; ls -l "$tool/target/libraries"; done

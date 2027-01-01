@@ -33,7 +33,10 @@ public class MeasureStartTimes {
                 new Tool("Built-in HttpClient", "built-in-client"),
                 new Tool("OkHttp 5.5.1", "okhttp"),
                 new Tool("REST Assured 7.0.1", "rest-assured-7"),
-                new Tool("REST Assured 6.3.0", "rest-assured-6"));
+                new Tool("REST Assured 6.3.0", "rest-assured-6"),
+                new Tool("Built-in HttpClient + Jackson, checks JSON", "built-in-client-json"),
+                new Tool("REST Assured 7.0.1, checks JSON", "rest-assured-7-json"),
+                new Tool("REST Assured 6.3.0, checks JSON", "rest-assured-6-json"));
 
         HttpServer server = startServer();
         try {
