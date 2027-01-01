@@ -14,7 +14,7 @@ Tag [`v1.0.0`](https://github.com/topchiyski/java-httpclient/tree/v1.0.0) is the
 
 ## Start here
 
-- JDK 21 or newer
+- JDK 21 or newer (CI runs the tests on 21 and 25)
 - Internet access (the tests call `https://httpbingo.org`, and the first run downloads Maven and the dependencies)
 
 The Maven Wrapper downloads Maven automatically; a separate Maven installation is not required. On Windows, use `.\mvnw.cmd` instead of `./mvnw`.
@@ -49,17 +49,20 @@ In IntelliJ IDEA or Eclipse with the TestNG plugin, open any class under `src/te
 java-httpclient/
 ├── pom.xml
 ├── mvnw, mvnw.cmd                 # Maven Wrapper for Linux/macOS and Windows
-└── src/test/java/
-    ├── base/
-    │   └── BaseApiTest.java        # Shared client, constants, and request/logging helpers
-    ├── main/
-    │   └── Main.java               # Runs all tests from a plain main method
-    └── tests/
-        ├── SimpleGetTest.java      # Minimal standalone GET example
-        ├── CreateUserPostTest.java # POST with JSON body and Bearer token
-        ├── HardDeadlineTest.java   # Whole-test deadline with @Test(timeOut = ...)
-        ├── HeaderCheckTest.java    # Reading and checking response headers
-        └── StatusCheckTest.java    # Data-driven status code checks (@DataProvider)
+└── src/test/
+    ├── java/
+    │   ├── base/
+    │   │   └── BaseApiTest.java        # Shared client, constants, and request/logging helpers
+    │   ├── main/
+    │   │   └── Main.java               # Runs all tests from a plain main method
+    │   └── tests/
+    │       ├── SimpleGetTest.java      # Minimal standalone GET example
+    │       ├── CreateUserPostTest.java # POST with JSON body and Bearer token
+    │       ├── HardDeadlineTest.java   # Whole-test deadline with @Test(timeOut = ...)
+    │       ├── HeaderCheckTest.java    # Reading and checking response headers
+    │       └── StatusCheckTest.java    # Data-driven status code checks (@DataProvider)
+    └── resources/
+        └── simplelogger.properties     # Puts the date and time on every log line
 ```
 
 ### The tests
@@ -101,11 +104,11 @@ public class HeaderCheckTest extends BaseApiTest {
 
 ### Logging
 
-Logging uses `slf4j-simple` and goes to stderr. Requests sent with `sendAndLog` log the method and URI, then the status code and the response body.
+Logging uses `slf4j-simple` and goes to stderr, with the date and time on every line. Requests sent with `sendAndLog` log the method and URI, then the status code and the response body.
 
 ### Tech stack
 
-- Java 21
+- Java 21 or newer
 - Maven, through the Maven Wrapper (no install needed)
 - TestNG
 - SLF4J with `slf4j-simple`
@@ -114,7 +117,7 @@ The exact versions are in [`pom.xml`](pom.xml) and in `.mvn/wrapper/maven-wrappe
 
 ## How it is tested
 
-Every push to `main` and every pull request runs all the tests on Linux and Windows. They call the public [httpbingo.org](https://httpbingo.org), so a red run can also mean that service is down.
+Every push to `main` and every pull request runs all the tests on Linux and Windows, with JDK 21 and 25. They call the public [httpbingo.org](https://httpbingo.org), so a red run can also mean that service is down.
 
 ## Adding a new test
 

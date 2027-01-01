@@ -35,8 +35,8 @@ public class BaseApiTest {
     protected static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(10);
     /**
      * Hard deadline in milliseconds for a whole test, for use with {@code @Test(timeOut = TEST_TIMEOUT_MS)}.
-     * {@link #REQUEST_TIMEOUT} only covers the status line and headers; a server that stalls
-     * while sending the body can otherwise hang the test forever.
+     * Up to Java 25, {@link #REQUEST_TIMEOUT} only covers the status line and headers; a server that stalls
+     * while sending the body can otherwise hang the test forever. From Java 26 on it also covers the body.
      */
     protected static final long TEST_TIMEOUT_MS = 15_000L;
 
@@ -83,6 +83,8 @@ public class BaseApiTest {
 
     /**
      * Sends a request using the shared client, logs the request and response, and reads the body as a string.
+     * The echo service sends the request headers back, so the made-up token lands in the log. Never log a
+     * response that can hold a real token.
      *
      * @param request request to send
      * @return the response with its body decoded as a string
