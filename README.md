@@ -1,10 +1,12 @@
+<p align="center"><img src="docs/assets/java-httpclient-banner.svg" width="100%" alt="java-httpclient: a green plug whose cable forms the letter J. Already plugged in."></p>
+
 # Java-HttpClient
 
 [![CI](https://github.com/topchiyski/java-httpclient/actions/workflows/ci.yml/badge.svg)](https://github.com/topchiyski/java-httpclient/actions/workflows/ci.yml)
 
-A small API testing project built on Java's built-in `java.net.http.HttpClient` (Java 11+), with [TestNG](https://testng.org/) for assertions and [SLF4J](https://www.slf4j.org/) for logging. The tests call the public [httpbingo.org](https://httpbingo.org) echo service, so no other HTTP or REST library is needed.
+This is the code behind my LinkedIn article [Zero-Dependency API Testing in Java: Ditch Heavy Libraries for Built-In HttpClient + TestNG](https://www.linkedin.com/pulse/15-second-wait-before-test-1-even-starts-stoyan-topchiyski-qa1pf).
 
-This repo is the companion example for my LinkedIn article: [Zero-Dependency API Testing in Java: Ditch Heavy Libraries for Built-In HttpClient + TestNG](https://www.linkedin.com/pulse/15-second-wait-before-test-1-even-starts-stoyan-topchiyski-qa1pf).
+A small API testing project built on Java's built-in `java.net.http.HttpClient` (Java 11+), with [TestNG](https://testng.org/) for assertions and [SLF4J](https://www.slf4j.org/) for logging. The tests call the public [httpbingo.org](https://httpbingo.org) echo service, so no other HTTP or REST library is needed.
 
 ## Tech stack
 
@@ -116,6 +118,20 @@ Logging uses `slf4j-simple` and goes to stderr. Each request logs the outgoing m
 2. Build a request with `requestTo("/your-endpoint")`.
 3. Send it with `sendAndLog(request)`, or with `CLIENT.send(...)` if you need a different body handler.
 4. Check the result with TestNG's `Assert` (argument order is `actual, expected`).
+
+## About the author
+
+I'm **Stoyan Topchiyski**, a test automation engineer and the creator of [**Kalinka**](https://github.com/topchiyski/kalinka), a free, open source place to learn testing.
+
+Questions, ideas, or something I got wrong? Write to me on [LinkedIn](https://www.linkedin.com/in/stoyan-topchiyski/). All my work and all my accounts are on [my GitHub page](https://github.com/topchiyski).
+
+**More of my repositories**
+
+<p>
+  <a href="https://github.com/topchiyski/playwright-maistor"><img src="https://raw.githubusercontent.com/topchiyski/playwright-maistor/main/docs/assets/maistor-banner.svg" width="32%" alt="playwright maistor"></a>
+  <a href="https://github.com/topchiyski/istqb-hello-world"><img src="https://raw.githubusercontent.com/topchiyski/istqb-hello-world/main/docs/assets/istqb-hello-world-banner.svg" width="32%" alt="testing hello world"></a>
+  <a href="https://github.com/topchiyski/var-good-bad-ugly"><img src="https://raw.githubusercontent.com/topchiyski/var-good-bad-ugly/main/docs/assets/var-good-bad-ugly-banner.svg" width="32%" alt="var: good, bad, ugly"></a>
+</p>
 
 ## License
 
