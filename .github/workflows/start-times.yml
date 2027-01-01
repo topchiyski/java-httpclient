@@ -1,0 +1,57 @@
+name: Start times
+
+# Measures how long each HTTP tool needs from starting Java to its first answer. See start-times/README.md.
+on:
+  workflow_dispatch:
+  push:
+    branches: [start-times]
+    paths: ['start-times/**', '.github/workflows/start-times.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    name: Measure (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: start-times
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build one small program for each tool
+        run: ../mvnw -B --no-transfer-progress -f pom.xml package
+
+      - name: Start each program 30 times and measure
+        run: |
+          java MeasureStartTimes.java
+          cat target/result.md >> "$GITHUB_STEP_SUMMARY"
+          for tool in okhttp rest-assured-6 rest-assured-7 built-in-client-json rest-assured-6-json rest-assured-7-json; do echo "$tool"; ls -l "$tool/target/libraries"; done
+
+      # The whole wait for one test, build tool included. The test itself calls https://httpbingo.org.
+      - name: Run one test through Maven 6 times and measure
+        working-directory: .
+        run: |
+          ./mvnw -B -q --no-transfer-progress test -Dtest=SimpleGetTest > /dev/null 2>&1
+          echo "| One test through Maven | Whole wait | The test itself |" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "|---|---:|---:|" | tee -a "$GITHUB_STEP_SUMMARY"
+          for round in 1 2 3 4 5 6; do
+            start=$(date +%s%3N)
+            ./mvnw -B --no-transfer-progress test -Dtest=SimpleGetTest > run.log 2>&1
+            end=$(date +%s%3N)
+            test_time=$(sed -n 's/.*Tests run: 1,.*Time elapsed: \([0-9.]*\) s.*/\1/p' run.log | head -1)
+            echo "| Round $round | $((end - start)) ms | $test_time s |" | tee -a "$GITHUB_STEP_SUMMARY"
+          done

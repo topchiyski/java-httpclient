@@ -6,9 +6,11 @@
 
 **API tests in Java with no HTTP library: the JDK's built-in HttpClient, TestNG and a small logger.**
 
-This is the code behind my LinkedIn article [Zero-Dependency API Testing in Java: Ditch Heavy Libraries for Built-In HttpClient + TestNG](https://www.linkedin.com/pulse/15-second-wait-before-test-1-even-starts-stoyan-topchiyski-qa1pf).
+This is the code behind my LinkedIn article [API Testing in Java Without an HTTP Library: Built-In HttpClient + TestNG](https://www.linkedin.com/pulse/15-second-wait-before-test-1-even-starts-stoyan-topchiyski-qa1pf).
 
 A small API testing project built on Java's built-in `java.net.http.HttpClient` (Java 11+), with [TestNG](https://testng.org/) for assertions and [SLF4J](https://www.slf4j.org/) for logging. The JDK client sends every request, so no other HTTP or REST library is needed. The tests call the public [httpbingo.org](https://httpbingo.org) echo service.
+
+**Is the built-in client faster to start than REST Assured?** Yes, by about 0.6 seconds, and here is [the measurement with all its numbers](start-times/README.md).
 
 Tag [`v1.0.0`](https://github.com/topchiyski/java-httpclient/tree/v1.0.0) is the version that was current when the article was published. `HardDeadlineTest` was added later.
 
