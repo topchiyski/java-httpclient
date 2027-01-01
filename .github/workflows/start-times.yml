@@ -40,3 +40,18 @@ jobs:
           java MeasureStartTimes.java
           cat target/result.md >> "$GITHUB_STEP_SUMMARY"
           for tool in okhttp rest-assured-6 rest-assured-7 built-in-client-json rest-assured-6-json rest-assured-7-json; do echo "$tool"; ls -l "$tool/target/libraries"; done
+
+      # The whole wait for one test, build tool included. The test itself calls https://httpbingo.org.
+      - name: Run one test through Maven 6 times and measure
+        working-directory: .
+        run: |
+          ./mvnw -B -q --no-transfer-progress test -Dtest=SimpleGetTest > /dev/null 2>&1
+          echo "| One test through Maven | Whole wait | The test itself |" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "|---|---:|---:|" | tee -a "$GITHUB_STEP_SUMMARY"
+          for round in 1 2 3 4 5 6; do
+            start=$(date +%s%3N)
+            ./mvnw -B --no-transfer-progress test -Dtest=SimpleGetTest > run.log 2>&1
+            end=$(date +%s%3N)
+            test_time=$(sed -n 's/.*Tests run: 1,.*Time elapsed: \([0-9.]*\) s.*/\1/p' run.log | head -1)
+            echo "| Round $round | $((end - start)) ms | $test_time s |" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
